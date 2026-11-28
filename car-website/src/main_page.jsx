@@ -15,6 +15,8 @@ import quiet from './assets/quiet.svg';
 import "./styles/main_page.css";
 
 function MainPage(){
+    const emailRegex = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+    const pnRegex = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/
     const navigate = useNavigate()
     const cars_data = useLoaderData()
 
@@ -32,12 +34,31 @@ function MainPage(){
         const [name,email,msg,phone] = [document.getElementById("user_name"),document.getElementById("user_email"),document.getElementById("user_msg"),document.getElementById("user_pn")]
         const formData = new FormData()
 
+        //input sanitization
+        if(name.value =='' || email.value == '' || msg.value == '' || phone.value == ''){
+            document.getElementById("result").style.color = "red"
+            document.getElementById("result").textContent = "Ensure all fields are filled."
+            return;
+        }
+        if(emailRegex.test(email.value)==false){
+            document.getElementById("result").style.color = "red"
+            document.getElementById("result").textContent = "Please ensure email is formatted correctly."
+            return;
+        }
+        console.log(pnRegex.test(phone.value))
+        if(pnRegex.test(phone.value)== false){
+            document.getElementById("result").style.color = "red"
+            document.getElementById("result").textContent = "Please ensure your phone number is valid."
+            return;
+        }
+
         formData.append('user_name',name.value)
         formData.append('user_email',email.value)
         formData.append("user_ph",phone.value)
         formData.append('user_msg',msg.value)
         formData.append("reason", "Main Page")
 
+        document.getElementById("result").style.color = "black"
         document.getElementById("result").textContent = "sending message..."
 
         try {
@@ -74,6 +95,7 @@ function MainPage(){
     const [darkCardSize,setDarkCardSize] = useState("35vw")
 
     const [formFields,setFormFields] = useState("25vw")
+    const [contactButtons,setContactButtons] = useState("25vw")
 
     useEffect(() => {
         const handleResize = () => {
@@ -101,7 +123,7 @@ function MainPage(){
             document.getElementById("dark-section").style.flexDirection =""
             document.getElementById("form").style.flexDirection="row"
             setFormFields("25vw")
-
+            setContactButtons("25vw")
 
         }else if(windowWidth>600){
             setSeeThru("100")
@@ -115,6 +137,7 @@ function MainPage(){
             setSecondTitleWidth("80%")
             document.getElementById("form").style.flexDirection="column"
             setFormFields("50vw")
+            setContactButtons("25vw")
 
         }else if (windowWidth>400){
             setSeeThru("100")
@@ -128,6 +151,7 @@ function MainPage(){
             setSecondTitleWidth("100%")
             document.getElementById("form").style.flexDirection="column"
             setFormFields("75vw")
+            setContactButtons("35vw")
         }else{
             setSeeThru("100")
             setseeThruHeight("120")
@@ -140,6 +164,7 @@ function MainPage(){
             setSecondTitleWidth("100%")
             document.getElementById("form").style.flexDirection="column"
             setFormFields("75vw")
+            setContactButtons("35vw")
 
         }
 
@@ -165,7 +190,7 @@ function MainPage(){
             <br></br>
             <h1 id = "mobile-services" style={{marginLeft: "1%",fontSize:secondTitle+"px",width:secondTitleWidth, marginBottom:"0px" }}>OUR MOBILE SERVICES AT A GLANCE</h1>
             <p style = {{marginLeft: "1%", width:secondTextWidth}}>Our mobile workshop comes right to your home, workplace, or the side of the highway to handle precision tire repairs on the spot.</p>
-            <a href= "#contact" style = {{cursor:"pointer",textDecoration:"none", color:"black"}}><button style = {{marginLeft:"1%"}} onClick={showContactForm} className ="function-buttons">Contact Us</button></a>
+            <a href= "#contact" style = {{cursor:"pointer",textDecoration:"none", color:"black"}}><button style = {{marginLeft:"1%",width:contactButtons}} onClick={showContactForm} className ='contact-button'>Contact Us</button></a>
             <div style = {{marginLeft:"1%",display:"flex", justifyContent: "space-evenly", flexWrap:"wrap"}}>
                 <div style ={{width: cardSize, backgroundColor:"#F5F6FA", margin:"10px"}}>
                     <div style ={{width:"100%",height:"400px", backgroundColor:"black", position:"relative",clipPath: "polygon(0% 0%, 100% 0, 100% 85%,0% 100%)"}}>
@@ -188,7 +213,7 @@ function MainPage(){
                     </div>
                     <div></div>
                     <div style = {{padding:"5px"}}>
-                        <h2>24/7 Mobile Tire Services</h2>
+                        <h2> (COMING SOON!) 24/7 Mobile Tire Services</h2>
                         <ul>
                             <li><b>On-Site Flat Tire Repair & Replacement: </b>We patch, mount, and balance tires right in your driveway, office parking lot, or on the roadside—no spare tire or tow truck required.</li>
                             <li><b>Seasonal Tire Changeovers at Your Door: </b>Skip the waiting room every spring and fall with convenient, appointment-based tire swaps and wheel balancing at your home or workplace.</li>
@@ -199,20 +224,20 @@ function MainPage(){
                     </div>
                 </div>
             </div>
-            <a href= "#contact" style = {{cursor:"pointer",textDecoration:"none", color:"black"}}><button id ="contact" style = {{marginLeft:"1%"}} onClick={showContactForm} className ="function-buttons">Contact Us</button></a>
+            <center><a href= "#contact" style = {{cursor:"pointer",textDecoration:"none", color:"black"}}><button  id ="contact" style = {{marginLeft:"1%",width:contactButtons}} onClick={showContactForm} className ="contact-button">Contact Us</button></a></center>
             <div id = "contact-form" style = {{display:"none"}}>
-            <h2>Contact Form</h2>
-            <p>If you would like a quote on a locksmithing or tire job, or have any general questions, feel free to reach out!</p>
+            <h2 style = {{marginLeft:"1%"}}>Contact Form</h2>
+            <p style = {{marginLeft:"1%"}}>If you would like a quote on an locksmithing item, please feel free to reach out!</p>
             <div >
                         <form id = "form" style ={{display: "flex", flexDirection:"column",justifyItems: 'center', justifyContent: "center",flexWrap:"wrap"}}>
                             <div style ={{display: "flex",gap:"0.5vw",justifyContent:"space-evenly",flexWrap:'wrap'}}>
                                 <div style ={{display: "flex", flexDirection:"column", width:formFields}}>
                                     <label htmlFor="name">First and Last Name:</label>
-                                    <input style = {{borderRadius: "15px",padding: "5px 10px"}}type="user_name" id="user_name" name="user_name" required/>
+                                    <input style = {{borderRadius: "15px",padding: "5px 10px"}}type="name" id="user_name" name="user_name" required/>
                                 </div>
                                 <div style ={{display: "flex", flexDirection:"column",width:formFields}}>
                                     <label htmlFor="email">Email:</label>
-                                    <input style = {{borderRadius: "15px", padding: "5px 10px"}} type="user_email" id="user_email" name="user_email" required/>
+                                    <input style = {{borderRadius: "15px", padding: "5px 10px"}} type="email" id="user_email" name="user_email" required/>
                                 </div>
                                 <div style ={{display: "flex", flexDirection:"column",width:formFields}}>
                                     <label htmlFor="email">Phone Number:</label>
@@ -229,8 +254,9 @@ function MainPage(){
                             <div style ={{display:"flex",justifyContent:"center"}}>
                                 <button style = {{width:"25vw"}} onClick ={submitContactForm}>Send Message</button>
                             </div>
-                            <p id = "result"></p>
                         </form>
+                        <center><p id = "result"></p></center>
+
             </div>
             </div>
             <br></br>
@@ -271,7 +297,7 @@ function MainPage(){
                 </div>
             </div>
             <Footer></Footer>
-            <div style ={{height: "8vh",color:"#3A3C41"}}>
+            <div style ={{height: "9vh",color:"#3A3C41",backgroundColor:"#3A3C41"}}>
                 ticker
             </div>
             <div style={{zIndex: "50", position:"fixed",left:"0",bottom:"0", width:"100vw", fontFamily:"sans-serif",fontSize:"5vh"}} className="scroll-left">

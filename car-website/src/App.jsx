@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react'
 import { useLoaderData } from 'react-router-dom'
-//import './App.css'
-import CarCard from './components/CarCard'
+import './styles/app.css'
+import CarCard from './components/CarCard.jsx'
 import Header from './components/header.jsx'
-
+import Footer from './components/footer.jsx'
 
 function App() {
     const [cars,setCars] =useState([])
@@ -23,9 +23,11 @@ function App() {
         <center><h1 style ={{fontSize: "max(2rem,2vw)"}}>Vehicle Catalogue</h1></center>
         <div style = {{display:"flex",gap: "20px",justifyContent: "center" , alignItems: "center", flexWrap: "wrap"}}>
           {cars.map((car) => (
-            <CarCard key = {car.cid} car = {car} ></CarCard>
+            <CarCard className = "card" key = {car.cid} car = {car} ></CarCard>
           ))}
         </div>
+        <br></br>
+        <Footer/>
     </>
   )
 }
