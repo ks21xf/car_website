@@ -13,7 +13,7 @@ const router = createBrowserRouter([
     element: <Car></Car>,
     loader: async ({params} ) =>{
       const { id } = params;
-      const response = await fetch("http://localhost:5000/api/getcar?cid="+id)
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/getcar?cid=`+id)
       if (!response.ok) throw new Error("Failed to fetch cars");
       return await response.json()
     }
@@ -22,7 +22,7 @@ const router = createBrowserRouter([
     path: "/",
     element: <MainPage></MainPage>,
     loader: async () =>{
-      const response = await fetch("http://localhost:5000/api/cars")
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/cars`)
       if (!response.ok) throw new Error("Failed to fetch cars");
       return await response.json()
   }
@@ -31,7 +31,7 @@ const router = createBrowserRouter([
     path: "/catalogue",
     element: <App></App>,
     loader: async () =>{
-      const response = await fetch("http://localhost:5000/api/cars")
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/cars`)
       if (!response.ok) throw new Error("Failed to fetch cars");
       return await response.json()
     }
@@ -40,7 +40,7 @@ const router = createBrowserRouter([
     path: "/test",
     element:<Test></Test>,
     loader: async () =>{
-      const response = await fetch("http://localhost:5000/api/cars")
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/cars`)
       if (!response.ok) throw new Error("Failed to fetch cars");
       return await response.json()
     }

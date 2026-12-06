@@ -248,7 +248,7 @@ function MainPage(){
                             <div style ={{display:"flex",justifyContent:"center"}}>
                                 <div style ={{display: "flex", flexDirection:"column", width:"75vw"}}>
                                     <label htmlFor="message">Message:</label>
-                                    <textarea style = {{borderRadius: "15px",resize:"none"}}id="user_msg" name="user_msg" rows="5" required defaultValue = {"Hi! I'm interested in you. Is it still available?"}></textarea><br></br>
+                                    <textarea style = {{borderRadius: "15px",resize:"none"}}id="user_msg" name="user_msg" rows="5" required placeholder='Enter your message here. Questions and comments are also welcome.'></textarea><br></br>
                                 </div>
                             </div>
                             <div style ={{display:"flex",justifyContent:"center"}}>

@@ -25,11 +25,10 @@ def generate_alphanumeric(length):
 load_dotenv()
 
 app = Flask(__name__)
-CORS(app)
+CORS(app, origins=[os.getenv("API_URL")])
 
 #configure app for gmail
 user = os.getenv("GOOGLE_APP_USER")
-print("user "+ str(user))
 app.config['MAIL_SERVER'] = 'smtp.gmail.com'
 app.config['MAIL_PORT'] = 587 #port for TLS
 app.config['MAIL_USE_TLS'] = True
@@ -46,6 +45,9 @@ AWS_REGION=os.getenv("AWS_REGION")
 AWS_BUCKET_NAME=os.getenv("AWS_BUCKET_NAME")
 AWS_BASE_URL =os.getenv("AWS_BASE_URL")
 CLOUDFRONT_PUBLIC_URL = os.getenv("CLOUDFRONT_PUBLIC_URL")
+RECIPIENT_EMAIL = os.getenv("RECIPIENT_EMAIL")
+DATABASE_NAME = os.getenv("DATABASE_NAME")
+
 
 session = boto3.Session(
     aws_access_key_id=AWS_ACCESS_KEY,
@@ -58,8 +60,8 @@ sts_client = session.client('s3')
 CONNECTION_STRING = os.getenv("CONNECTION_STRING")
 client = MongoClient(CONNECTION_STRING)
 
-db = client['cars']
-collection = db['car']
+db = client[DATABASE_NAME]
+collection = db['web-display']
 records = db['records']
 expenses = db['expenses']
 
@@ -268,7 +270,7 @@ def send_email():
     reason =request.form.get("reason")
     msg = Message(f"{reason} - {year} {make} {model}",
                   sender=user,
-                  recipients=["koserravalle@gmail.com"])#sales@406autoparts.ca
+                  recipients=[RECIPIENT_EMAIL])
     msg.body = f"You have received an E-mail from someone on your website regarding the {year} {make} {model} (ID: {cid}):\n"+"Personal Information:\n\n" +f"Full Name: {user_name}\n Email: {user_email}\n Phone Number: {user_ph} \n\n Message: \n"+user_msg
     mail.send(msg)
     return  {"Message":"Message sent successfully!"}, 201

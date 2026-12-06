@@ -230,7 +230,7 @@
 
             try {
                     // Send a POST request to Flask
-                    const response = await fetch( "http://localhost:5000/api/generatefullreport",
+                    const response = await fetch(`${import.meta.env.VITE_API_URL}/api/generatefullreport`,
                         {   method: "POST",
                             body: formData,
                         });
@@ -262,7 +262,7 @@
 
             try {
                     // Send a POST request to Flask
-                    const response = await fetch( "http://localhost:5000/api/generatesinglecarreport",
+                    const response = await fetch( `${import.meta.env.VITE_API_URL}/api/generatesinglecarreport`,
                         {   method: "POST",
                             body: formData,
                         });
@@ -296,7 +296,7 @@
             console.log(formData)
             try {
                     // Send a POST request to Flask
-                    const response = await fetch( "http://localhost:5000/api/addmodification",
+                    const response = await fetch(`${import.meta.env.VITE_API_URL}/api/addmodification`,
                         {   method: "POST",
                             body: formData,
                         });
@@ -325,7 +325,7 @@
 
             try {
                     // Send a POST request to Flask
-                    const response = await fetch( "http://localhost:5000/api/markcarassold",
+                    const response = await fetch(`${import.meta.env.VITE_API_URL}/api/markcarassold`,
                         {   method: "POST",
                             body: formData,
                         });
@@ -350,7 +350,7 @@
             formData.append('cid',document.getElementById("car-to-delete").value)
             try {
                     // Send a POST request to Flask
-                    const response = await fetch( "http://localhost:5000/api/deletecar",
+                    const response = await fetch( `${import.meta.env.VITE_API_URL}/api/deletecar`,
                         {   method: "POST",
                             body: formData,
                         });
@@ -444,7 +444,7 @@
             document.getElementById("result").textContent = "working..."
             try {
                 // Send a POST request to Flask
-                const response = await fetch( "http://localhost:5000/api/car",
+                const response = await fetch( `${import.meta.env.VITE_API_URL}/api/car`,
                     {   method: "POST",
                         body: formData,
                     });
