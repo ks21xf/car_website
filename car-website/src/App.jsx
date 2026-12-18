@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useLoaderData } from 'react-router-dom'
 import './styles/app.css'
-import CarCard from './components/CarCard.jsx'
+import CarCard from './components/carCard.jsx'
 import Header from './components/header.jsx'
 import Footer from './components/footer.jsx'
 

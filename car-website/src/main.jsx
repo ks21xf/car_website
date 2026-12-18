@@ -3,9 +3,7 @@ import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
 import MainPage from './main_page.jsx'
 import Car from './car.jsx'
-import Test from './components/test.jsx'
 import { createBrowserRouter,RouterProvider} from "react-router-dom";
-import Header from './components/header.jsx'
 
 const router = createBrowserRouter([
     {
@@ -36,15 +34,7 @@ const router = createBrowserRouter([
       return await response.json()
     }
   },
-  {
-    path: "/test",
-    element:<Test></Test>,
-    loader: async () =>{
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/cars`)
-      if (!response.ok) throw new Error("Failed to fetch cars");
-      return await response.json()
-    }
-  },
+
 ]);
 
 
