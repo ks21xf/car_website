@@ -294,7 +294,7 @@ export default function Car(){
                 <div id = "card-container" style ={{ width: "inherit",display: "flex", flexDirection: "column", justifyItems: "center", margin: "0px 15px", padding: "0px 15px",  boxShadow: '0px 4px 10px rgba(0, 0, 0, 0.25)'}}>
                     <h2>Unique Features</h2>
                     <ul style ={{display:"flex", flexWrap:"wrap", justifyContent:"space-between"}}>
-                        {car_data.unique_features.split(",").map((item, index) => (
+                        {car_data.unique_features.split("`").map((item, index) => (
                             <li style = {{width:featuresLength}} key={index}>{item}</li>
                         ))}
                     </ul>
@@ -303,7 +303,7 @@ export default function Car(){
                 <div id = "card-container" style ={{ width: "inherit",display: "flex", flexDirection: "column", justifyItems: "center", margin: "0px 15px", padding: "0px 15px",  boxShadow: '0px 4px 10px rgba(0, 0, 0, 0.25)'}}>
                     <h2>Standard Features</h2>
                     <ul style ={{display:"flex", flexWrap:"wrap", justifyContent:"space-between"}}>
-                        {car_data.standard_features.split(",").map((item, index) => (
+                        {car_data.standard_features.split("`").map((item, index) => (
                             <li style = {{width:featuresLength}} key={index}>{item}</li>
                         ))}
                     </ul>
