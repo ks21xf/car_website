@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Header from './components/header.jsx'
 import Footer from './components/footer.jsx';
 import bg_img from './assets/main-page-background.jpg';
-import bg_img3 from './assets/main-page-bg-3.jpg';
+import bg_img3 from './assets/main-page-bg-3.webp';
 import one from './assets/ket_cut.jpg';
 import two from './assets/tire_repair.jpg';
 import trust from './assets/trust2.svg';
