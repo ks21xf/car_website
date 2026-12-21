@@ -190,7 +190,7 @@ def upload_car():
     seats = request.form.get("seats")
     transmission = request.form.get("transmission")
     fuel_type = request.form.get("fuel_type")
-    id = generate_alphanumeric(20)
+    id = request.form.get("vin") #generate_alphanumeric(20)
     num_images = request.form.get("num_images")
     unique_features = request.form.get("unique_features")
     standard_features = request.form.get("standard_features")
@@ -242,7 +242,8 @@ def upload_car():
         #if photo exists, process it
         if photo and photo.filename:
             filename = secure_filename(photo.filename)
-            s3_key = f"{new_file_path}{filename}" #if folder doesn't exist, it will create AWS_BASE_URL as a folder and put the filename in there
+            filename = filename.split(".")[0]
+            s3_key = f"{new_file_path}{filename}.webp" #if folder doesn't exist, it will create AWS_BASE_URL as a folder and put the filename in there
 
             # Upload the file-like object directly
             sts_client.upload_fileobj(
@@ -254,7 +255,7 @@ def upload_car():
                 }
             )
 
-    return {"Message":f"Sucessful upload. Save the ID of the car: {id}"}, 201
+    return {"Message":f"Sucessful upload. "}, 201 #Save the ID of the car: {id}
 
 
 @app.route('/api/send-email', methods = ['POST'])
