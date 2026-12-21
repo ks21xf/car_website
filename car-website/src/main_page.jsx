@@ -6,7 +6,7 @@ import Footer from './components/footer.jsx';
 import bg_img from './assets/main-page-background.webp';
 import bg_img3 from './assets/main-page-bg-3.webp';
 import one from './assets/ket_cut.jpg';
-import two from './assets/tire_repair.jpg';
+import two from './assets/tire_repair.webp';
 import trust from './assets/trust2.svg';
 import family from './assets/family.svg';
 import quiet from './assets/quiet.svg';
@@ -124,6 +124,7 @@ function MainPage(){
             document.getElementById("form").style.flexDirection="row"
             setFormFields("25vw")
             setContactButtons("25vw")
+            setFirstTitleText("4")
 
         }else if(windowWidth>600){
             setSeeThru("100")
@@ -138,6 +139,7 @@ function MainPage(){
             document.getElementById("form").style.flexDirection="column"
             setFormFields("50vw")
             setContactButtons("25vw")
+            setFirstTitleText("3")
 
         }else if (windowWidth>400){
             setSeeThru("100")
@@ -152,6 +154,7 @@ function MainPage(){
             document.getElementById("form").style.flexDirection="column"
             setFormFields("75vw")
             setContactButtons("35vw")
+            setFirstTitleText("3")
         }else{
             setSeeThru("100")
             setseeThruHeight("120")
@@ -165,6 +168,7 @@ function MainPage(){
             document.getElementById("form").style.flexDirection="column"
             setFormFields("75vw")
             setContactButtons("35vw")
+            setFirstTitleText("2")
 
         }
 
@@ -179,10 +183,10 @@ function MainPage(){
                     <br></br>
                     <center><p style = {{fontSize:firstTitleText+"vh"}}className='para'>Niagara’s Complete Automotive Hub: Quality Used Vehicles & 24/7 Mobile Roadside Service</p></center>
                     <br></br>
-                    <center><p style = {{fontSize:firstTitleText+"vh"}} className='para'>From buying your next reliable vehicle to getting you back on the road when you’re stranded, we’ve got you covered. Certified pre-owned cars, precision key replacement, and on-site tire repair—delivered straight to your driveway.</p></center>
-                    <center><button className ="links function-buttons" onClick={navigateToCatalogue}>View Catalogue</button></center>
+                    <center><p style = {{fontSize:firstTitleText+"vh"}} className='para'>From buying your next reliable vehicle to getting you back on the road when you’re stranded, we’ve got you covered. Certified pre-owned cars, precision key replacement, and on-site tire repair, delivered straight to your driveway.</p></center>
+                    <center><button className ="links function-buttons" style = {{fontSize:firstTitleText+"vh"}} onClick={navigateToCatalogue}>View Catalogue</button></center>
                     <br></br>
-                    <center><a href= "#mobile-services"style = {{cursor:"pointer",textDecoration:"none", color:"black"}}><button className ="links function-buttons">Mobile Services</button></a></center>
+                    <center><a href= "#mobile-services"style = {{cursor:"pointer",textDecoration:"none", color:"black"}} ><button className ="links function-buttons" style = {{fontSize:firstTitleText+"vh"}}>Mobile Services</button></a></center>
 
                 </div>
                 <img src = {bg_img} style = {{objectFit: "cover", width:"100%",height: "100%"}}></img>

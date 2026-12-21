@@ -192,7 +192,7 @@ export default function Car(){
     return(
         <div style = {{position:"relative"}}>
         <Header></Header>
-        <button className ={{contactButton}}style={{position:"absolute"}} onClick = {returnToCatalogue}>⇐ Back</button>
+        <button className ={{contactButton}}style={{position:"absolute", cursor:"pointer"}} onClick = {returnToCatalogue}>⇐ Back</button>
         <br></br>
         <br></br>
         <div style = {{display: "flex",justifyContent: "space-around",flexWrap:"wrap"}}>
