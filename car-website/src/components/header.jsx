@@ -34,19 +34,23 @@ export default function Head(){
     }, []); // Empty array ensures this runs only on mount and unmount
 
     useEffect(()=>{
-        if(windowWidth>650) {
-            seticonSize("10.5")
-            seticonHeight("6")
-            setheaderText("2")
+        if(windowWidth<=450){
+            seticonSize("21")
+            seticonHeight("12")
+            setheaderText("4.5")
+        }else if(450> windowWidth && windowWidth <= 550){
 
-        }else if(550>= windowWidth && windowWidth <= 650){
+            seticonSize("14")
+            seticonHeight("8")
+            setheaderText("4")
+        }else if(550> windowWidth && windowWidth <= 650){
             seticonSize("12.25")
             seticonHeight("7")
             setheaderText("3")
         }else{
-            seticonSize("14")
-            seticonHeight("8")
-            setheaderText("4")
+            seticonSize("10.5")
+            seticonHeight("6")
+            setheaderText("2")
         }
     },[windowWidth]);
 

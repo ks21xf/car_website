@@ -59,7 +59,6 @@ export default function CarCard(props){
                 </div>
                 <div>
                     <div style = {{display: "flex", alignItems: "center" ,justifyContent: "space-between", padding: "0px"}}>
-                        {console.log(props.car.make.length + props.car.model.length)}
                         {props.car.make.length + props.car.model.length > 13 ? <h2 style = {{fontSize:"clamp(1.25vw, 1.5vw + 0.5rem, 3.5vw)", padding: "0", margin: "0"}}>{props.car.make} {props.car.model}</h2> : props.car.make.length + props.car.model.length > 19 ? <h2 style = {{fontSize:"clamp(1vw, 1vw + 0.5rem, 2vw)", padding: "0", margin: "0"}}>{props.car.make} {props.car.model}</h2> : <h2 style = {{fontSize:"clamp(2vw, 2vw + 0.5rem, 4vw)", padding: "0", margin: "0"}}>{props.car.make} {props.car.model}</h2>}
                         <h2 style = {{fontSize:"clamp(2vw, 2vw + 0.5rem, 4vw)", padding: "0", margin: "0"}}>${props.car.price}</h2>
                     </div>

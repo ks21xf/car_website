@@ -5,7 +5,7 @@ import Header from './components/header.jsx'
 import Footer from './components/footer.jsx';
 import bg_img from './assets/main-page-background.webp';
 import bg_img3 from './assets/main-page-bg-3.webp';
-import one from './assets/ket_cut.jpg';
+import one from './assets/ket_cut.webp';
 import two from './assets/tire_repair.webp';
 import trust from './assets/trust2.svg';
 import family from './assets/family.svg';
@@ -45,7 +45,6 @@ function MainPage(){
             document.getElementById("result").textContent = "Please ensure email is formatted correctly."
             return;
         }
-        console.log(pnRegex.test(phone.value))
         if(pnRegex.test(phone.value)== false){
             document.getElementById("result").style.color = "red"
             document.getElementById("result").textContent = "Please ensure your phone number is valid."
@@ -84,6 +83,8 @@ function MainPage(){
 
     const [firstTitle, setFirstTitle] = useState("7")
     const [firstTitleText,setFirstTitleText] = useState("4")
+    const [firstTitleButtons,setFirstTitleButtons] = useState("4")
+    const [firstTitleButtonsWidth,setFirstTitleButtonsWidth] = useState("auto")
 
     const [secondTextWidth, setSecondTextWidth] = useState("50%")
     const [secondTitleWidth,setSecondTitleWidth] = useState("80%")
@@ -112,7 +113,6 @@ function MainPage(){
     }, []); // Empty array ensures this runs only on mount and unmount
 
     useEffect(()=>{
-        console.log(cardSize)
         if(windowWidth>1000) {
             setSeeThru("50")
             setseeThruHeight("120")
@@ -125,6 +125,8 @@ function MainPage(){
             setFormFields("25vw")
             setContactButtons("25vw")
             setFirstTitleText("4")
+            setFirstTitleButtons("2.5")
+            setFirstTitleButtonsWidth("")
 
         }else if(windowWidth>600){
             setSeeThru("100")
@@ -140,6 +142,8 @@ function MainPage(){
             setFormFields("50vw")
             setContactButtons("25vw")
             setFirstTitleText("3")
+            setFirstTitleButtons("2.5")
+            setFirstTitleButtonsWidth("")
 
         }else if (windowWidth>400){
             setSeeThru("100")
@@ -155,6 +159,8 @@ function MainPage(){
             setFormFields("75vw")
             setContactButtons("35vw")
             setFirstTitleText("3")
+            setFirstTitleButtons("2.5")
+            setFirstTitleButtonsWidth("40vw")
         }else{
             setSeeThru("100")
             setseeThruHeight("120")
@@ -169,6 +175,8 @@ function MainPage(){
             setFormFields("75vw")
             setContactButtons("35vw")
             setFirstTitleText("2")
+            setFirstTitleButtons("2")
+            setFirstTitleButtonsWidth("40vw")
 
         }
 
@@ -184,9 +192,9 @@ function MainPage(){
                     <center><p style = {{fontSize:firstTitleText+"vh"}}className='para'>Niagara’s Complete Automotive Hub: Quality Used Vehicles & 24/7 Mobile Roadside Service</p></center>
                     <br></br>
                     <center><p style = {{fontSize:firstTitleText+"vh"}} className='para'>From buying your next reliable vehicle to getting you back on the road when you’re stranded, we’ve got you covered. Certified pre-owned cars, precision key replacement, and on-site tire repair, delivered straight to your driveway.</p></center>
-                    <center><button className ="links function-buttons" style = {{fontSize:firstTitleText+"vh"}} onClick={navigateToCatalogue}>View Catalogue</button></center>
+                    <center><button className ="links function-buttons" style = {{fontSize:firstTitleButtons+"vh", width: firstTitleButtonsWidth}} onClick={navigateToCatalogue}>View Catalogue</button></center>
                     <br></br>
-                    <center><a href= "#mobile-services"style = {{cursor:"pointer",textDecoration:"none", color:"black"}} ><button className ="links function-buttons" style = {{fontSize:firstTitleText+"vh"}}>Mobile Services</button></a></center>
+                    <center><a href= "#mobile-services"style = {{cursor:"pointer",textDecoration:"none", color:"black"}} ><button className ="links function-buttons" style = {{width: firstTitleButtonsWidth,fontSize:firstTitleButtons+"vh"}}>Mobile Services</button></a></center>
 
                 </div>
                 <img src = {bg_img} style = {{objectFit: "cover", width:"100%",height: "100%"}}></img>

@@ -30,7 +30,6 @@ export default function Car(){
         }
     }
     useEffect(()=>{
-        console.log(prevImgCounter,imgCounter)
         document.getElementById(prevImgCounter).classList.remove('selected')
         document.getElementById(imgCounter).classList.add('selected')
         setPrevImgCounter(imgCounter)
@@ -91,8 +90,6 @@ export default function Car(){
             setDisabledContactButton("25vw")
 
         }else if (windowWidth <600 && windowWidth>500){
-            console.log("hmmm")
-            console.log(windowWidth)
             setSecondHalf("80vw")
             setImageHeight("300px")
             setImageWidth("400px")

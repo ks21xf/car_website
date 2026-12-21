@@ -52,7 +52,7 @@ export default function Footer(){
             <div style ={{display:"flex", justifyContent: "space-evenly"}}>
                 <div style ={{display: "flex", flexDirection:"column", justifyContent:""}}>
                     <h1 style= {{fontSize:footerTitles}}>OMVIC Certified</h1>
-                    <p style ={{fontSize: footerText}}>Fully Licensed, Insured, and Registered Ontario Motor Vehicle Dealer.</p>
+                    <p style ={{fontSize: footerText}}>Fully Licensed, Insured, and Registered Ontario Motor Vehicle Dealer</p>
                 </div>
                 <div style ={{display: "flex", flexDirection:"column"}}>
                     <h1 style= {{fontSize:footerTitles}}>Contact Information</h1>
