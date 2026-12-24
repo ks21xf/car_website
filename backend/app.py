@@ -274,6 +274,7 @@ def send_email():
     print(RECIPIENT_EMAIL)
     print("msg send successfullly?")
     mail.send(msg)
+    print("no crashes?")
     return  {"Message":"Message sent successfully!"}, 201
 
 @app.route('/api/addmodification',methods =["POST"])

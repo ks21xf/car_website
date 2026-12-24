@@ -119,7 +119,7 @@ export default function Car(){
     function populatePaginationDots(){
         var ele = []
         for(var v=0;v<car_data.num_images;v++){
-            ele.push(<button style = {{cursor:"pointer"}} className='dots' id = {v} onClick={(e)=>{
+            ele.push(<button style = {{cursor:"pointer"}} className='dots' id = {v} key = {v} onClick={(e)=>{
                 setImgCounter(Number(e.target.id))
                 e.target.classList.add('selected')
             }}><span></span></button>)
