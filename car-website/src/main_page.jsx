@@ -5,8 +5,8 @@ import Header from './components/header.jsx'
 import Footer from './components/footer.jsx';
 import bg_img from './assets/main-page-background.webp';
 import bg_img3 from './assets/main-page-bg-3.webp';
-import one from './assets/ket_cut.webp';
-import two from './assets/tire_repair.webp';
+import one from './assets/ket_cut_cs.webp';
+import two from './assets/tire_repair_cs.webp';
 import trust from './assets/trust2.svg';
 import family from './assets/family.svg';
 import quiet from './assets/quiet.svg';
@@ -225,7 +225,7 @@ function MainPage(){
                     </div>
                     <div></div>
                     <div style = {{padding:"5px"}}>
-                        <h2> (COMING SOON!) 24/7 Mobile Tire Services</h2>
+                        <h2>24/7 Mobile Tire Services</h2>
                         <ul>
                             <li><b>On-Site Flat Tire Repair & Replacement: </b>We patch, mount, and balance tires right in your driveway, office parking lot, or on the roadside—no spare tire or tow truck required.</li>
                             <li><b>Seasonal Tire Changeovers at Your Door: </b>Skip the waiting room every spring and fall with convenient, appointment-based tire swaps and wheel balancing at your home or workplace.</li>
