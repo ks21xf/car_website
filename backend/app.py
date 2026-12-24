@@ -270,6 +270,8 @@ def send_email():
                   sender=user,
                   recipients=[RECIPIENT_EMAIL])
     msg.body = f"You have received an E-mail from someone on your website regarding the {year} {make} {model} (ID: {cid}):\n"+"Personal Information:\n\n" +f"Full Name: {user_name}\n Email: {user_email}\n Phone Number: {user_ph} \n\n Message: \n"+user_msg
+    print(RECIPIENT_EMAIL)
+    print("msg send successfullly?")
     mail.send(msg)
     return  {"Message":"Message sent successfully!"}, 201
 
