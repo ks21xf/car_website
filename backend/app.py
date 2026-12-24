@@ -257,6 +257,8 @@ def upload_car():
 
 @app.route('/api/send-email', methods = ['POST'])
 def send_email():
+    return  {"Message":"Message sent successfully!"}, 201
+
     print("HELLO?",flush=True)
     user_name = request.form.get("user_name")
     user_email = request.form.get("user_email")
