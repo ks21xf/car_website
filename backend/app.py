@@ -24,7 +24,7 @@ def generate_alphanumeric(length):
 load_dotenv()
 
 app = Flask(__name__)
-CORS(app,origins=[os.getenv("FRONTEND_URL"),os.getenv('ADMIN_URL'),os.getenv("ADMIN_URL2")])
+CORS(app,origins=[os.getenv("FRONTEND_URL"),os.getenv('ADMIN_URL'),os.getenv("ADMIN_URL2"),os.getenv("CUSTOM_DOMAIN")])
 
 #configure app for gmail
 user = os.getenv("GOOGLE_APP_USER")
