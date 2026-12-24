@@ -257,7 +257,7 @@ def upload_car():
 
 @app.route('/api/send-email', methods = ['POST'])
 def send_email():
-    print("HELLO?")
+    print("HELLO?",flush=True)
     user_name = request.form.get("user_name")
     user_email = request.form.get("user_email")
     user_msg = request.form.get("user_msg")
@@ -271,10 +271,10 @@ def send_email():
                   sender=user,
                   recipients=[RECIPIENT_EMAIL])
     msg.body = f"You have received an E-mail from someone on your website regarding the {year} {make} {model} (ID: {cid}):\n"+"Personal Information:\n\n" +f"Full Name: {user_name}\n Email: {user_email}\n Phone Number: {user_ph} \n\n Message: \n"+user_msg
-    print(RECIPIENT_EMAIL)
-    print("msg send successfullly?")
+    print(RECIPIENT_EMAIL,flush=True)
+    print("msg send successfullly?",flush=True)
     mail.send(msg)
-    print("no crashes?")
+    print("no crashes?",flush=True)
     return  {"Message":"Message sent successfully!"}, 201
 
 @app.route('/api/addmodification',methods =["POST"])
