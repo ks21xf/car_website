@@ -11,7 +11,7 @@ export default function Head(){
     }
 
     function navigateToCatalogue(){
-        navigate("/catalogue");
+        navigate("/inventory");
     }
 
     const [windowWidth, setWindowWidth] = useState(window.innerWidth);
@@ -56,15 +56,16 @@ export default function Head(){
 
     return(
         <>
-          <header style = {{width:"100%",background:"whitesmoke", display: "flex", alignItems: "center", gap:"20px", margin:"0", padding:"0",border:"0"}}>
+          <header style = {{width:"100%",background:"whitesmoke", display: "flex", alignItems: "center", gap:"20px", margin:"0", padding:"0",border:"0", position:"fixed",top:"0",left:"0",zIndex:"100"}}>
             <div className = "logo_container" style = {{aspectRatio: "7/4",width:`${iconSize}vw`,height:`${iconHeight}vw`}}>
                 <img className = "links" src = {logo} onClick = {navigateToHome} style = {{width: "100%",height:"100%"}}></img>
             </div>
             <div className = "header-text"  style = {{display: "flex", alignItems: "center", justifyContent:"space-around", gap:"20px"}}>
                 <h1 style = {{fontSize:`${headerText}vw`}} className = "links" onClick = {navigateToHome}>Home</h1>
-                <h1 style = {{fontSize:`${headerText}vw`}} className = "links" onClick = {navigateToCatalogue}>Catalogue</h1>
+                <h1 style = {{fontSize:`${headerText}vw`}} className = "links" onClick = {navigateToCatalogue}>Inventory</h1>
             </div>
           </header>
+          <div style = {{height: `${iconHeight}vw`, color:"whitesmoke",backgroundColor:"whitesmoke"}}>header</div>
         </>
     )
 

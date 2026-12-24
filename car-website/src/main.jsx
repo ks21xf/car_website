@@ -4,15 +4,18 @@ import App from './App.jsx'
 import MainPage from './main_page.jsx'
 import Car from './car.jsx'
 import { createBrowserRouter,RouterProvider} from "react-router-dom";
+import ErrorPage from './ErrorPage.jsx'
+import { RouteErrorBoundary } from "./components/RouteErrorBoundary.jsx";
 
 const router = createBrowserRouter([
     {
     path: "/cars/:id",
     element: <Car></Car>,
+    ErrorBoundary: RouteErrorBoundary,
     loader: async ({params} ) =>{
       const { id } = params;
       const response = await fetch(`${import.meta.env.VITE_API_URL}/api/getcar?cid=`+id)
-      if (!response.ok) throw new Error("Failed to fetch cars");
+      if (!response.ok) throw new Error("404 - The page you are looking for no longer exists.");
       return await response.json()
     }
   },
@@ -21,12 +24,12 @@ const router = createBrowserRouter([
     element: <MainPage></MainPage>,
     loader: async () =>{
       const response = await fetch(`${import.meta.env.VITE_API_URL}/api/cars`)
-      if (!response.ok) throw new Error("Failed to fetch cars");
+      if (!response.ok) throw new Error("404 - The page you are looking for no longer exists.");
       return await response.json()
   }
   },
   {
-    path: "/catalogue",
+    path: "/inventory",
     element: <App></App>,
     loader: async () =>{
       const response = await fetch(`${import.meta.env.VITE_API_URL}/api/cars`)
@@ -34,7 +37,10 @@ const router = createBrowserRouter([
       return await response.json()
     }
   },
-
+  {
+    path: "*",
+    element: <ErrorPage></ErrorPage>,
+  },
 ]);
 
 

@@ -12,7 +12,6 @@ from werkzeug.utils import secure_filename
 from decimal import Decimal, ROUND_HALF_UP #used for calculating tax and avoiding fp
 from datetime import date
 from bson.decimal128 import Decimal128 #conv decimal to bson decimal128
-from copy import deepcopy
 
 #import custom functions for report generation
 from report_builder import generateSingleCarReport
@@ -60,10 +59,12 @@ sts_client = session.client('s3')
 CONNECTION_STRING = os.getenv("CONNECTION_STRING")
 client = MongoClient(CONNECTION_STRING)
 
+#databases
 db = client[DATABASE_NAME]
 collection = db['web-display']
 records = db['records']
 expenses = db['expenses']
+sales = db['sales']
 
 #define sales tax variable
 hst= Decimal('0.13')
@@ -75,6 +76,10 @@ def get_car_by_id():
     cid = request.args.get("cid")
     query = {"cid": cid}
     data = collection.find_one(query)
+
+    #if no id exists
+    if data is None:
+        return {"Message": "ID does not exist."},404
 
     #manually build the json bc its just easier
     response = {
@@ -125,11 +130,10 @@ def mark_car_as_sold():
     licensing = request.form.get("licensing")
     buyer_info = request.form.get("buyer_info")
     date = request.form.get("date")
-    print(licensing,buyer_info,date)
+    buy_price = request.form.get("buy-price")
     query = {"cid": cid}
 
     data = collection.find_one(query)
-    print(data)
     if data is None:
         return {"Message": "Request failed because no car with this ID was found. Verify the ID was entered correctly."}
     if data['sold'] == True:
@@ -143,27 +147,26 @@ def mark_car_as_sold():
     collection.update_one(query,update,upsert=False) #last param adds this as a new entry to db if the cid didnt exist
 
     #calculate tax - using industry standard financial libraries
-    price = Decimal(str(data['price']))
+    price = Decimal(str(buy_price))
     tax = price * hst
     tax = tax.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
-    tax_str = f"{float(tax):.2f}"
-    records_update = {
-        "$set" : {
-            "licensing": licensing,
-            "sold_to": buyer_info,
-            "sold_date": date,
-            "hst":  tax_str
-        }
-    }
-    records.update_one(query,records_update,upsert=False) #last param adds this as a new entry to db if the cid didnt exist
+    price_plus_tax = (price+tax).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
 
+    sales.insert_one({
+        "cid" : cid,
+        "licensing": licensing,
+        "buyer-info": buyer_info,
+        "buy_price": Decimal128(price),
+        "hst": Decimal128(tax),
+        "price+hst": Decimal128(price_plus_tax),
+        "date": date,
+    })
     return {"Message": "Successfully marked as sold."},201
 
 
 @app.route('/api/deletecar',methods =["POST"])
 def delete_car():
     cid = request.form.get("cid")
-    print(cid)
 
     #delete car data on db side - query the correct car with its id and delet
     query = {"cid": cid}
@@ -224,15 +227,9 @@ def upload_car():
         "model": model,
         "year": year,
         "mileage": mileage,
-        "buy_price": "",
         "sale_price": price,
-        "hst": "",
-        "licensing": "",
-        "sold_to": "",
-        "sold_date": "",
-        "body_work": []
-    })
 
+    })
 
     #photo upload
     num_files= int(request.form.get('num_files'))

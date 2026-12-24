@@ -21,7 +21,7 @@ function MainPage(){
     const cars_data = useLoaderData()
 
     function navigateToCatalogue(){
-        navigate("/catalogue");
+        navigate("/inventory");
     }
 
     function showContactForm(){
@@ -192,7 +192,7 @@ function MainPage(){
                     <center><p style = {{fontSize:firstTitleText+"vh"}}className='para'>Niagara’s Complete Automotive Hub: Quality Used Vehicles & 24/7 Mobile Roadside Service</p></center>
                     <br></br>
                     <center><p style = {{fontSize:firstTitleText+"vh"}} className='para'>From buying your next reliable vehicle to getting you back on the road when you’re stranded, we’ve got you covered. Certified pre-owned cars, precision key replacement, and on-site tire repair, delivered straight to your driveway.</p></center>
-                    <center><button className ="links function-buttons" style = {{fontSize:firstTitleButtons+"vh", width: firstTitleButtonsWidth}} onClick={navigateToCatalogue}>View Catalogue</button></center>
+                    <center><button className ="links function-buttons" style = {{fontSize:firstTitleButtons+"vh", width: firstTitleButtonsWidth}} onClick={navigateToCatalogue}>View Inventory</button></center>
                     <br></br>
                     <center><a href= "#mobile-services"style = {{cursor:"pointer",textDecoration:"none", color:"black"}} ><button className ="links function-buttons" style = {{width: firstTitleButtonsWidth,fontSize:firstTitleButtons+"vh"}}>Mobile Services</button></a></center>
 
@@ -313,7 +313,7 @@ function MainPage(){
                 ticker
             </div>
             <div style={{zIndex: "50", position:"fixed",left:"0",bottom:"0", width:"100vw", fontFamily:"sans-serif",fontSize:"5vh"}} className="scroll-left">
-            <p>For Emergency Contact, Call (or text): 289-969-1336 </p>
+            <p>For Emergency Contact, Call (or Text): 289-969-1336 </p>
             </div>
         </>
     )

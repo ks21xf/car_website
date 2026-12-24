@@ -18,7 +18,7 @@ export default function Car(){
     const navigate = useNavigate()
 
     function returnToCatalogue(){
-        navigate("/catalogue");
+        navigate("/inventory");
     }
 
 
@@ -201,6 +201,7 @@ export default function Car(){
                     <button className = 'carousel-buttons prev'onClick = {()=>{setImgCounter(mod(imgCounter-1,car_data.num_images))}} >&larr;</button>
                     <button className='carousel-buttons next' onClick = {()=>{setImgCounter(mod(imgCounter+1,car_data.num_images));}}>&rarr;</button>
                 </div>
+                <br></br>
                 <div id = "pagination-dots-div" style = {{height: "10px", display: "flex", flexDirection: "row",justifyContent: "center", justifyItems: "center", gap:"2px"}}>
                     {car_data ? populatePaginationDots(): <p>loading...</p>}
                 </div>
