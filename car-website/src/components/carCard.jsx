@@ -52,14 +52,14 @@ export default function CarCard(props){
             <div className = "card" id = "card-container" style ={{display: "inline-flex", flexDirection: "column", justifyItems: "center", width:`${mobileView}%`, margin: "15px 15px 0px",padding: "15px 15px 0px",  boxShadow: '0px 4px 10px rgba(0, 0, 0, 0.25)', cursor:"pointer" }} onClick = {()=>{
                         navigateToCarPage(props.car.cid)
                     }}>
-                <div style ={{aspectRatio:"4/3",width:"100%",height:"100%", position: "relative"}} id ="img-container">
+                <div style ={{aspectRatio:"1257/743",width:"100%",height:"100%", position: "relative"}} id ="img-container">
                     <img style ={{width: "100%", height: "100%" }} src = {props.car.imgs+"0.webp"}></img>
                     {props.car.sold ? <img id = "sold" style ={{width: "50%", height: "50%", transform: "translate(50%, -150%)" }}src = {sold}></img> : <></>}
 
                 </div>
                 <div>
                     <div style = {{display: "flex", alignItems: "center" ,justifyContent: "space-between", padding: "0px"}}>
-                        {props.car.make.length + props.car.model.length > 13 ? <h2 style = {{fontSize:"clamp(1.25vw, 1.5vw + 0.5rem, 3.5vw)", padding: "0", margin: "0"}}>{props.car.make} {props.car.model}</h2> : props.car.make.length + props.car.model.length > 19 ? <h2 style = {{fontSize:"clamp(1vw, 1vw + 0.5rem, 2vw)", padding: "0", margin: "0"}}>{props.car.make} {props.car.model}</h2> : <h2 style = {{fontSize:"clamp(2vw, 2vw + 0.5rem, 4vw)", padding: "0", margin: "0"}}>{props.car.make} {props.car.model}</h2>}
+                        {props.car.make.length + props.car.model.length > 13 ? <h2 style = {{fontSize:"clamp(1.25vw, 1.5vw + 0.5rem, 3.5vw)", padding: "0", margin: "0"}}>{props.car.make} {props.car.model}</h2> : props.car.make.length + props.car.model.length > 19 ? <h2 style = {{fontSize:"clamp(0.5vw, 0.5vw + 0.25rem, 1.25vw)", padding: "0", margin: "0"}}>{props.car.make} {props.car.model}</h2> : <h2 style = {{fontSize:"clamp(2vw, 2vw + 0.5rem, 4vw)", padding: "0", margin: "0"}}>{props.car.make} {props.car.model}</h2>}
                         <h2 style = {{fontSize:"clamp(2vw, 2vw + 0.5rem, 4vw)", padding: "0", margin: "0"}}>${props.car.price}</h2>
                     </div>
                     <h2 style = {{fontSize:"clamp(2vw, 2vw + 0.5rem, 4vw)",padding: "0px 5px", margin: "0"}}>{props.car.year}</h2>
