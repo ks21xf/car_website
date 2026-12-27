@@ -53,14 +53,14 @@ function MainPage(){
 
         formData.append("title", "Main Page")
         formData.append("body",`You have received a generic message from the Main Page:
-        Personal Information:
+Personal Information:
 
-        Full Name: ${name.value},
-        Email: ${email.value},
-        Phone Number: ${phone.value},
+Full Name: ${name.value},
+Email: ${email.value},
+Phone Number: ${phone.value},
 
-        Message:
-        ${msg.value}`)
+Message:
+${msg.value}`)
 
         document.getElementById("result").style.color = "black"
         document.getElementById("result").textContent = "sending message..."
