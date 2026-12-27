@@ -154,18 +154,16 @@ export default function Car(){
             document.getElementById("result").textContent = "Please ensure your phone number is valid."
             return;
         }
+        formData.append("title", "Interest in "+car_data.year+ " "+car_data.make+ " "+car_data.model+".")
+        formData.append("body",`You have received an E-mail from someone on your website regarding the ${car_data.year} ${car_data.make} ${car_data.model} (ID: ${car_data.name}):
+        Personal Information:
 
+        Full Name: ${name.value},
+        Email: ${email.value},
+        Phone Number: ${phone.value},
 
-        formData.append('user_name',name.value)
-        formData.append('user_email',email.value)
-        formData.append("user_ph",phone.value)
-        formData.append('user_msg',msg.value)
-        formData.append("make",car_data.make)
-        formData.append("model",car_data.model)
-        formData.append("year",car_data.year)
-        formData.append("id",car_data.id)
-        formData.append("reason", "Interest in Vehicle")
-
+        Message:
+        ${msg.value}`)
         document.getElementById("result").style.color = "black"
         document.getElementById("result").textContent = "sending message..."
 

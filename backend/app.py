@@ -193,7 +193,7 @@ def upload_car():
     seats = request.form.get("seats")
     transmission = request.form.get("transmission")
     fuel_type = request.form.get("fuel_type")
-    id = request.form.get("vin") #generate_alphanumeric(20)
+    id = request.form.get("vin")
     num_images = request.form.get("num_images")
     unique_features = request.form.get("unique_features")
     standard_features = request.form.get("standard_features")
@@ -202,6 +202,25 @@ def upload_car():
     if make == None or model == None or year == None or price == None or mileage == None or seats == None or transmission == None or fuel_type == None or id == None or num_images == 0 or unique_features == '' or standard_features == '':
         return {"Message":"Upload failed. At least one of the fields were not filled in. Ensure all fields are filled, at least one photo of the car is provided, and at least one standard feature and one unique feature is checked."}, 201
 
+    #input sanitization for mileage
+    if mileage[0] == "$": mileage = mileage[1:] #no dollar signs
+
+    #deal with any decimals
+    decimal, value = False, "00"
+    if len(mileage.split(".")) >1:
+        decimal,value,mileage = True, mileage.split(".")[1],mileage.split(".")[0]
+        print("s")
+
+    #commas
+    new = []
+    for i,x in enumerate(reversed(list(mileage))):
+        if(i % 3 ==0 and i!=0):
+            new.insert(0,x+",")
+        else: new.insert(0,x)
+    mileage = "".join(new)
+
+    if decimal:
+        mileage = mileage+"."+value
 
 
     collection.insert_one({
@@ -257,20 +276,12 @@ def upload_car():
 
 @app.route('/api/send-email', methods = ['POST'])
 def send_email():
-    print("HELLO?")
-    user_name = request.form.get("user_name")
-    user_email = request.form.get("user_email")
-    user_msg = request.form.get("user_msg")
-    user_ph = request.form.get("user_ph")
-    make = request.form.get("make")
-    cid = request.form.get("id")
-    model = request.form.get("model")
-    year = request.form.get("year")
-    reason =request.form.get("reason")
-    msg = Message(f"{reason} - {year} {make} {model}",
+    title = request.form.get('title')
+    body = request.form.get("body")
+    msg = Message(title,
                   sender=user,
                   recipients=[RECIPIENT_EMAIL])
-    msg.body = f"You have received an E-mail from someone on your website regarding the {year} {make} {model} (ID: {cid}):\n"+"Personal Information:\n\n" +f"Full Name: {user_name}\n Email: {user_email}\n Phone Number: {user_ph} \n\n Message: \n"+user_msg
+    msg.body = body
     print(RECIPIENT_EMAIL)
     print("msg send successfullly?")
     mail.send(msg)

@@ -16,7 +16,7 @@ import "./styles/main_page.css";
 
 function MainPage(){
     const emailRegex = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
-    const pnRegex = /^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/
+    const pnRegex = /^\d+$/ ///^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/
     const navigate = useNavigate()
     const cars_data = useLoaderData()
 
@@ -51,11 +51,16 @@ function MainPage(){
             return;
         }
 
-        formData.append('user_name',name.value)
-        formData.append('user_email',email.value)
-        formData.append("user_ph",phone.value)
-        formData.append('user_msg',msg.value)
-        formData.append("reason", "Main Page")
+        formData.append("title", "Main Page")
+        formData.append("body",`You have received a generic message from the Main Page:
+        Personal Information:
+
+        Full Name: ${name.value},
+        Email: ${email.value},
+        Phone Number: ${phone.value},
+
+        Message:
+        ${msg.value}`)
 
         document.getElementById("result").style.color = "black"
         document.getElementById("result").textContent = "sending message..."
