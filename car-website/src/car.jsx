@@ -192,9 +192,9 @@ ${msg.value}`)
         <br></br>
         <div style = {{display: "flex",justifyContent: "space-around",flexWrap:"wrap"}}>
             <div>
-                <div id = "card-container" style ={{display: "flex", flexDirection: "column", justifyItems: "center", margin: "5px 0px",  boxShadow: '0px 4px 10px rgba(0, 0, 0, 0.25)', position: "relative"}}>
-                    <div style ={{ width: imageWidth, height: imageHeight }} id ="img-container">
-                        <img style ={{width: "100%", height: "100%"}} src = {car_data.imgs+imgCounter+".webp"}></img>
+                <div id = "card-container" style ={{height: imageHeight,display: "flex", flexDirection: "column", justifyItems: "center", margin: "5px 0px",  boxShadow: '0px 4px 10px rgba(0, 0, 0, 0.25)', position: "relative"}}>
+                    <div style ={{aspectRatio:"1257/743",width:"100%",height:"100%" }} id ="img-container">
+                        <img style ={{aspectRatio: "1257/743",width: "100%", height: "100%"}} src = {car_data.imgs+imgCounter+".webp"}></img>
                     </div>
                     <button className = 'carousel-buttons prev'onClick = {()=>{setImgCounter(mod(imgCounter-1,car_data.num_images))}} >&larr;</button>
                     <button className='carousel-buttons next' onClick = {()=>{setImgCounter(mod(imgCounter+1,car_data.num_images));}}>&rarr;</button>
