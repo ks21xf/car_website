@@ -202,14 +202,13 @@ def upload_car():
     if make == None or model == None or year == None or price == None or mileage == None or seats == None or transmission == None or fuel_type == None or id == None or num_images == 0 or unique_features == '' or standard_features == '':
         return {"Message":"Upload failed. At least one of the fields were not filled in. Ensure all fields are filled, at least one photo of the car is provided, and at least one standard feature and one unique feature is checked."}, 201
 
-    #input sanitization for mileage
-    if mileage[0] == "$": mileage = mileage[1:] #no dollar signs
+    #input sanitization for mileage and price
+    if price[0] == "$": price = price[1:] #no dollar signs
 
     #deal with any decimals
     decimal, value = False, "00"
     if len(mileage.split(".")) >1:
         decimal,value,mileage = True, mileage.split(".")[1],mileage.split(".")[0]
-        print("s")
 
     #commas
     new = []
@@ -217,8 +216,9 @@ def upload_car():
         if(i % 3 ==0 and i!=0):
             new.insert(0,x+",")
         else: new.insert(0,x)
-    mileage = "".join(new)
 
+    #assemble the new mileage with commas and decimals added back, if so
+    mileage = "".join(new)
     if decimal:
         mileage = mileage+"."+value
 
