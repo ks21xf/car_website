@@ -15,6 +15,10 @@ export default function CarCard(props){
     const [windowWidth, setWindowWidth] = useState(window.innerWidth);
     const [mobileView, setMobileVew] = useState("30")
     const [mobileViewIcons, setMobileViewIcons] = useState("1.5")
+    const [normalTitles,setNormalTitles] = useState("1.5")
+    const [longTitles,setLongTitles] = useState("1.75")
+    const [longerTitles,setLongerTitles] = useState("2")
+
 
     useEffect(() => {
         const handleResize = () => {
@@ -31,16 +35,41 @@ export default function CarCard(props){
     }, []); // Empty array ensures this runs only on mount and unmount
 
     useEffect(()=>{
-        if(windowWidth>800) {
+        if(windowWidth>1400) {
+            console.log(`${windowWidth}>1300`)
             setMobileVew("27.5")
             setMobileViewIcons("1.45")
-
+            setNormalTitles("1.5")
+            setLongTitles("1.75")
+            setLongerTitles("2")
+        }else if(1100<= windowWidth && windowWidth <= 1399){
+            setMobileVew("35.5")
+            setMobileViewIcons("1.45")
+            setNormalTitles("1.5")
+            setLongTitles("1.75")
+            setLongerTitles("2")
+        }else if(801<= windowWidth && windowWidth <= 1099){
+            console.log(`>801<${windowWidth}<1099`)
+            setMobileVew("42")
+            setMobileViewIcons("1.45")
+            setNormalTitles("1.5")
+            setLongTitles("1.75")
+            setLongerTitles("2")
         }else if(550>= windowWidth && windowWidth <= 800){
+
+            console.log(`>550<${windowWidth}<800`)
             setMobileVew("100")
             setMobileViewIcons("4")
+            setNormalTitles("3.5")
+            setLongTitles("3")
+            setLongerTitles("2.5")
         }else{
-            setMobileVew("35")
+            console.log(`else ${windowWidth}`)
+            setMobileVew("75")
             setMobileViewIcons("1.75")
+            setNormalTitles("1.5")
+            setLongTitles("1.75")
+            setLongerTitles("2")
         }
     },[windowWidth]);
     function navigateToCarPage(cid){
@@ -49,7 +78,7 @@ export default function CarCard(props){
 
     return(
        <>
-            <div className = "card" id = "card-container" style ={{display: "inline-flex", flexDirection: "column", justifyItems: "center", width:`${mobileView}%`, margin: "15px 15px 0px",padding: "15px 15px 0px",  boxShadow: '0px 4px 10px rgba(0, 0, 0, 0.25)', cursor:"pointer" }} onClick = {()=>{
+            <div className = "card" id = "card-container" style ={{display: "inline-flex", flexDirection: "column", justifyItems: "center", width:`${mobileView}vw`,margin: "20px 0px",padding: "15px 15px 0px",  boxShadow: '0px 4px 10px rgba(0, 0, 0, 0.25)', cursor:"pointer" }} onClick = {()=>{
                         navigateToCarPage(props.car.cid)
                     }}>
                 <div style ={{aspectRatio:"1257/743",width:"100%",height:"100%", position: "relative"}} id ="img-container">
@@ -58,19 +87,12 @@ export default function CarCard(props){
 
                 </div>
                 <div>
-                    {console.log(props.car.make.length + props.car.model.length )}
-                    <div style = {{display: "flex", alignItems: "center" ,justifyContent: "space-between", padding: "0px"}}>
-                        {/* {props.car.make.length + props.car.model.length > 13 ?
-                            <h2 style = {{fontSize:"clamp(1.25vw, 1.5vw + 0.5rem, 3.5vw)", color: "red", padding: "0", margin: "0"}}>{props.car.make} {props.car.model}</h2> :
-                                props.car.make.length + props.car.model.length >= 16 ?
-                                    <h2 style = {{fontSize:"clamp(1vw, 1vw + 0.5rem, 2vw)", color: "green", padding: "0", margin: "0"}}>{props.car.make} {props.car.model}</h2> :
-                                        <h2 style = {{fontSize:"clamp(1vw, 1vw + 0.5rem, 2vw)", color: "blue", padding: "0", margin: "0"}}>{props.car.make} {props.car.model}</h2>
-                        } */}
+                    <div style = {{display: "flex", alignItems: "center" ,justifyContent: "space-between", padding: "0px",ContainerType: "inline-size"}}>
                         {props.car.make.length + props.car.model.length > 13 ?
                             props.car.make.length + props.car.model.length >= 16 ?
-                                <h2 height = "25px" style = {{fontSize:"1.5cqi", padding: "0", margin: "0"}}>{props.car.make} {props.car.model}</h2> :
-                                    <h2 height = "25px" style = {{fontSize:"1.75cqi", padding: "0", margin: "0"}}>{props.car.make} {props.car.model}</h2> :
-                                        <h2 height = "25px" style = {{fontSize:"2cqi", padding: "0", margin: "0"}}>{props.car.make} {props.car.model}</h2>
+                                <h2 height = "25px" style = {{fontSize:{longerTitles}+"cqi", padding: "0", margin: "0"}}>{String(props.car.make+" "+props.car.model).trim()}</h2> :
+                                    <h2 height = "25px" style = {{fontSize:{longTitles}+"cqi", padding: "0", margin: "0"}}>{props.car.make} {props.car.model}</h2> :
+                                        <h2 height = "25px" style = {{fontSize:{normalTitles}+"cqi", padding: "0", margin: "0"}}>{props.car.make} {props.car.model}</h2>
                         }
 
                         <h2 style = {{fontSize:"clamp(2vw, 2vw + 0.5rem, 4vw)", padding: "0", margin: "0"}}>${props.car.price}</h2>

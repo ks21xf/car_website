@@ -21,7 +21,7 @@ function App() {
     <>
         <Header></Header>
         <center><h1 style ={{fontSize: "max(2rem,2vw)"}}>Vehicle Inventory</h1></center>
-        <div style = {{display:"flex",gap: "20px",justifyContent: "center" , alignItems: "center", flexWrap: "wrap"}}>
+        <div style = {{display:"flex",gap: "2.5%",justifyContent: "center" , alignItems: "center", flexWrap: "wrap"}}>
           {cars.length == 0 ? <div style ={{height:"100vh"}}> <p>There are currently no cars for sale. Please check back later.</p> </div> : cars.map((car) => (
             <CarCard className = "card" key = {car.cid} car = {car} ></CarCard>
           ))}
